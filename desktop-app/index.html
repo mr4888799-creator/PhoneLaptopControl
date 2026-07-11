@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<title>Phone ↔ Laptop Control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Phone <span class="arrow">↔</span> Laptop</h1>
+      <div class="connect-bar">
+        <input id="ipInput" type="text" placeholder="192.168.1.14:8765" />
+        <button id="connectBtn">Connect</button>
+        <span id="connStatus" class="status offline">Offline</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="notifications">Notifications</button>
+      <button class="tab" data-tab="sms">SMS</button>
+      <button class="tab" data-tab="calls">Calls</button>
+      <button class="tab" data-tab="settings">Settings</button>
+      <button class="tab" data-tab="search">Search</button>
+      <button class="tab" data-tab="voice">Voice</button>
+    </nav>
+
+    <main>
+      <section id="notifications" class="panel active">
+        <h2>Notifications</h2>
+        <div id="notifList" class="list"></div>
+      </section>
+
+      <section id="sms" class="panel">
+        <h2>SMS</h2>
+        <div class="row">
+          <input id="smsTo" placeholder="Number" />
+          <input id="smsBody" placeholder="Message" style="flex:1" />
+          <button id="smsSendBtn">Send</button>
+        </div>
+        <div id="smsList" class="list"></div>
+      </section>
+
+      <section id="calls" class="panel">
+        <h2>Calls</h2>
+        <div class="row">
+          <input id="dialNumber" placeholder="Number" />
+          <button id="dialBtn">Call</button>
+          <button id="callLogBtn">Refresh Call Log</button>
+        </div>
+        <div class="row">
+          <button id="answerBtn" class="green">Answer</button>
+          <button id="rejectBtn" class="red">Reject</button>
+        </div>
+        <div id="callLogList" class="list"></div>
+      </section>
+
+      <section id="settings" class="panel">
+        <h2>Phone Settings</h2>
+        <div class="grid">
+          <button data-setting="wifi">Wi-Fi</button>
+          <button data-setting="bluetooth">Bluetooth</button>
+          <button data-setting="display">Display</button>
+          <button data-setting="sound">Sound</button>
+          <button data-setting="battery">Battery</button>
+          <button data-setting="apps">Apps</button>
+        </div>
+      </section>
+
+      <section id="search" class="panel">
+        <h2>Search on Phone</h2>
+        <div class="row">
+          <input id="searchQuery" placeholder="Kya search karna hai?" style="flex:1" />
+          <button id="searchBtn">Search</button>
+        </div>
+      </section>
+
+      <section id="voice" class="panel">
+        <h2>Voice Control</h2>
+        <div class="row">
+          <input id="speakText" placeholder="Phone se bulwana hai..." style="flex:1" />
+          <button id="speakBtn">Speak on Phone</button>
+        </div>
+        <div class="row">
+          <button id="listenBtn">🎙️ Phone se command sunwao</button>
+        </div>
+        <div id="voiceResult" class="list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
